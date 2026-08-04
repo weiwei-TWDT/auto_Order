@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>指標總覽 — 訂單自動化團隊</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/metrics.css">
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="page-title">指標總覽</div>
+    <div class="page-sub">訂單自動化團隊 — 各 Agent 執行數據</div>
+  </div>
+  <div class="header-actions">
+    <a class="back-btn" href="/">← 返回主頁</a>
+    <button class="refresh-btn" onclick="loadAll()">↻ 重新整理</button>
+  </div>
+</header>
+
+<div class="agent-section" id="section-bicycle2">
+  <div class="agent-heading">
+    <div class="agent-mono amber">B2</div>
+    <div class="agent-name">bicycle2訂單自動化上傳</div>
+  </div>
+  <div class="metrics-grid" id="metrics-bicycle2"></div>
+  <div class="last-updated" id="ts-bicycle2"></div>
+</div>
+
+<div class="agent-section" id="section-bicycle">
+  <div class="agent-heading">
+    <div class="agent-mono rose">B</div>
+    <div class="agent-name">bicycle&amp;Diamant 訂單自動化</div>
+  </div>
+  <div class="metrics-grid" id="metrics-bicycle"></div>
+  <div class="last-updated" id="ts-bicycle"></div>
+</div>
+
+<script>
+  const ERP_SERVER = window.location.origin;
+
+  function card(label, value, sub, amber) {
+    return `
+      <div class="metric-card">
+        <div class="metric-label">${label}</div>
+        <div class="metric-value${amber ? ' amber' : ''}">${value}</div>
+        <div class="metric-sub">${sub}</div>
+      </div>`;
+  }
+
+  function skeletonCards() {
+    return ['今日執行', '成功率', '待人工確認', '平均耗時'].map(label =>
+      `<div class="metric-card">
+        <div class="metric-label">${label}</div>
+        <div class="metric-value loading">—</div>
+        <div class="metric-sub">載入中…</div>
+      </div>`
+    ).join('');
+  }
+
+  function renderCards(id, data) {
+    const review = data.review_count ?? 0;
+    document.getElementById('metrics-' + id).innerHTML = [
+      card('今日執行',   String(data.today_count ?? 0),              '筆訂單', false),
+      card('成功率',     (data.success_rate ?? 0) + '%',             '近 7 日', false),
+      card('待人工確認', String(review),                              '筆',     review > 0),
+      card('平均耗時',   data.avg_duration || '—',                   '每筆',   false),
+    ].join('');
+    const now = new Date();
+    document.getElementById('ts-' + id).textContent =
+      '更新時間 ' + now.toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  }
+
+  async function loadAll() {
+    ['bicycle2', 'bicycle'].forEach(id => {
+      document.getElementById('metrics-' + id).innerHTML = skeletonCards();
+      document.getElementById('ts-' + id).textContent = '';
+    });
+
+    const [bicycle2Res, bicycleRes] = await Promise.all([
+      fetch(`${ERP_SERVER}/api/bicycle2-runs`).then(r => r.json()).catch(() => ({})),
+      fetch(`${ERP_SERVER}/api/bicycle-runs`).then(r => r.json()).catch(() => ({})),
+    ]);
+
+    if (bicycle2Res.success)   renderCards('bicycle2',  bicycle2Res);
+    if (bicycleRes.success)    renderCards('bicycle',   bicycleRes);
+  }
+
+  loadAll();
+  setInterval(loadAll, 60000);
+</script>
+</body>
+</html>

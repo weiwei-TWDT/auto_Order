@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Agent 管理後台 — 訂單自動化團隊</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="static/css/style.css">
+</head>
+
+<body>
+
+  <div id="app">
+    <!-- ===== Sidebar ===== -->
+    <div id="sidebar">
+      <div id="sidebar-top">
+        <div class="workspace-row">
+<span class="ws-name">訂單自動化團隊</span>
+        </div>
+      </div>
+
+      <div id="agent-list">
+        <!-- JS 動態渲染 -->
+      </div>
+
+      <div id="sidebar-nav">
+        <a class="sidebar-nav-item" href="/metrics">
+          <span class="sidebar-nav-icon">📊</span>
+          指標總覽
+        </a>
+      </div>
+
+      <div id="sidebar-footer">
+        <div class="user-row" id="user-row">
+          <span class="user-avatar" id="user-avatar"></span>
+          <span class="user-info">
+            <span class="user-name" id="user-display-name"></span>
+            <span class="user-role" id="user-username"></span>
+          </span>
+          <button class="user-settings" title="登出" onclick="doLogout()" style="background:none;border:none;cursor:pointer;color:#b8b8c0;font-size:13px">⏻</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Main ===== -->
+    <div id="main">
+      <!-- Header -->
+      <div id="main-header">
+        <button class="btn-sidebar-toggle" id="btn-sidebar-toggle" onclick="toggleSidebar()">☰</button>
+        <span id="header-mono" class="header-mono"></span>
+        <div class="header-info">
+          <div id="header-name" class="header-agent-name"></div>
+          <div class="header-status">
+            <span id="header-status-dot" class="header-status-dot"></span>
+            <span id="header-status-text" class="header-status-text"></span>
+          </div>
+        </div>
+        <div class="header-spacer"></div>
+        <button class="btn-secondary">設定</button>
+        <button class="btn-secondary" onclick="doLogout()">登出</button>
+      </div>
+
+      <!-- Body -->
+      <div id="body">
+        <!-- Runs list -->
+        <div id="runs-panel">
+          <div id="runs-header">
+            <span class="runs-title">執行紀錄</span>
+            <span id="runs-count" class="runs-pill">0</span>
+          </div>
+          <div id="runs-list"></div>
+        </div>
+
+        <!-- Pipeline panel -->
+        <div id="pipeline-panel"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <script src="static/js/app.js"></script>
+</body>
+
+</html>
