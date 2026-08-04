@@ -11,14 +11,14 @@ import re
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 ERP_DIR = os.path.join(BASE_DIR, '巨大訂單上傳ERP')
 SHIPMENT_DIR = os.path.join(BASE_DIR, '巨大出貨上傳ERP')
-BICYCLE2_DIR = os.path.join(BASE_DIR, 'bicycle2訂單上傳ERP')
+BICYCLE2_DIR = os.path.join(BASE_DIR, 'bicycle2訂單上傳')
 DB_PATH = os.path.join(ERP_DIR, 'runs.db')
 SHIPMENT_DB_PATH = os.path.join(SHIPMENT_DIR, 'runs.db')
 BICYCLE2_DB_PATH = os.path.join(BICYCLE2_DIR, 'runs.db')
 
 BICYCLE2_UPLOAD_DIR = r'D:\bicycle2\訂單\PDF'
 
-BICYCLE_DIR = os.path.join(BASE_DIR, 'bicycle訂單上傳ERP')
+BICYCLE_DIR = os.path.join(BASE_DIR, 'bicycle訂單上傳')
 BICYCLE_DB_PATH = os.path.join(BICYCLE_DIR, 'runs.db')
 BICYCLE_UPLOAD_DIR = r'D:\bicycle\訂單\PDF'
 
